@@ -249,7 +249,7 @@ class _MachinesPageState extends BaseState<MachinesPage> {
       ),
     ).push<String>(context);
     if (error == null || !mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(error)));
+    showApiErrorFeedback(error);
   }
 
   Future<void> _confirmDeactivate(
@@ -276,8 +276,11 @@ class _MachinesPageState extends BaseState<MachinesPage> {
     if (confirmed != true) return;
     final error = await vm.deactivateMachine(machine.id);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(error ?? 'Machine deactivated.')));
+    if (error != null) {
+      showApiErrorFeedback(error);
+    } else {
+      showApiSuccessFeedback('Machine deactivated.');
+    }
   }
 }
 

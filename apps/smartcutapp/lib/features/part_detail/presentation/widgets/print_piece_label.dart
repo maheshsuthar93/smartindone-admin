@@ -59,15 +59,24 @@ class _PrintPieceLabelState extends BaseState<PrintPieceLabel> {
       if (mounted) _message('Piece label sent to the printer.');
     } on UnsupportedError {
       if (mounted) {
-        _message('Direct TCP printing requires the native app, not a browser.', error: true);
+        _message(
+          'Direct TCP printing requires the native app, not a browser.',
+          error: true,
+        );
       }
     } on StateError {
       if (mounted) {
-        _message('Set the printer IP and label size in Settings first.', error: true);
+        _message(
+          'Set the printer IP and label size in Settings first.',
+          error: true,
+        );
       }
     } catch (_) {
       if (mounted) {
-        _message('Could not print. Check printer IP, network, and port 9100.', error: true);
+        _message(
+          'Could not print. Check printer IP, network, and port 9100.',
+          error: true,
+        );
       }
     } finally {
       if (mounted) setState(() => _printing = false);

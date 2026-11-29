@@ -102,8 +102,7 @@ class _CreateProjectPageState extends BaseState<CreateProjectPage> {
           if (viewModel.error != null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted || viewModel.error == null) return;
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(viewModel.error!)));
+              showApiErrorFeedback(viewModel.error!);
               viewModel.clearError();
             });
           }
@@ -551,8 +550,7 @@ class _CreateProjectPageState extends BaseState<CreateProjectPage> {
     final selectedCustomerId =
         _viewModel.selectedCustomer?.id ?? widget.customerId;
     if (selectedCustomerId == null || selectedCustomerId.isEmpty) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Select a customer')));
+      showApiErrorFeedback('Select a customer');
       return;
     }
 

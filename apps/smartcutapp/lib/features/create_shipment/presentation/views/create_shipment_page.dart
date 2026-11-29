@@ -125,8 +125,7 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
         builder: (context, vm, child) {
           if (vm.error != null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(vm.error!)));
+              showApiErrorFeedback(vm.error!);
               vm.clearError();
             });
           }
@@ -651,27 +650,19 @@ class _CreateShipmentPageState extends BaseState<CreateShipmentPage> {
       if (succeeded) {
         router.pop(true);
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              _shipmentViewModel.error ??
-                  (shipmentId == null
-                      ? 'Could not create shipment'
-                      : 'Could not update shipment'),
-            ),
-          ),
+        showApiErrorFeedback(
+          _shipmentViewModel.error ??
+              (shipmentId == null
+                  ? 'Could not create shipment'
+                  : 'Could not update shipment'),
         );
       }
     } catch (_) {
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            widget.shipmentId == null
-                ? 'Could not create shipment'
-                : 'Could not update shipment',
-          ),
-        ),
+      showApiErrorFeedback(
+        widget.shipmentId == null
+            ? 'Could not create shipment'
+            : 'Could not update shipment',
       );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);

@@ -178,8 +178,7 @@ Future<void> showReceiveSheetsPopup(
       'quantity': int.parse(quantity.text),
     });
     if (context.mounted && error != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error)));
+      showApiErrorFeedback(error);
     }
   }
   width.dispose();

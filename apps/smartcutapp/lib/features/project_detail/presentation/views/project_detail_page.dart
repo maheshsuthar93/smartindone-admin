@@ -29,9 +29,7 @@ class _ProjectDetailPageState extends BaseState<ProjectDetailPage> {
           if (viewModel.error != null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted) return;
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(SnackBar(content: Text(viewModel.error!)));
+              showApiErrorFeedback(viewModel.error!);
               viewModel.clearError();
             });
           }

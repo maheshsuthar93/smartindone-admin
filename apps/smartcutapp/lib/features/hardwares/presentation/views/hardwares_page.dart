@@ -288,12 +288,8 @@ class _HardwaresPageState extends BaseState<HardwaresPage> {
       ),
     );
     if (saved == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            hardware == null ? 'Hardware created.' : 'Hardware updated.',
-          ),
-        ),
+      showApiSuccessFeedback(
+        hardware == null ? 'Hardware created.' : 'Hardware updated.',
       );
     }
   }
@@ -324,9 +320,11 @@ class _HardwaresPageState extends BaseState<HardwaresPage> {
     if (confirmed != true) return;
     final error = await vm.deactivate(hardware.id);
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(error ?? 'Hardware deactivated.')));
+    if (error != null) {
+      showApiErrorFeedback(error);
+    } else {
+      showApiSuccessFeedback('Hardware deactivated.');
+    }
   }
 }
 
