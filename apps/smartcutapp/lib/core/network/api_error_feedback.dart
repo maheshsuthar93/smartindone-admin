@@ -37,7 +37,6 @@ void _showApiFeedback(
     ..showSnackBar(
       SnackBar(
         backgroundColor: color,
-        behavior: SnackBarBehavior.floating,
         duration: duration,
         content: Row(
           children: [

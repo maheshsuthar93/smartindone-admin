@@ -4,7 +4,8 @@ import 'package:board_cut/features/create_user/presentation/viewmodels/create_us
 import 'package:board_cut/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:fluttertoast/fluttertoast.dart';
+
+import '../../../../core/network/api_error_feedback.dart';
 
 class CreateUserPage extends BaseStatefulScreen {
   const CreateUserPage({super.key, this.user});
@@ -294,7 +295,7 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
         _isSuperAdmin &&
         role != UserRole.superAdmin &&
         _selectedCompany == null) {
-      Fluttertoast.showToast(msg: 'Choose a company for this user.');
+      showApiErrorFeedback('Choose a company for this user.');
       return;
     }
 
@@ -317,28 +318,13 @@ class _CreateUserPageState extends BaseState<CreateUserPage> {
       final response = await _viewModel.save(userId: user?.id, data: data);
       if (!mounted) return;
       if (response == null || !response.success) {
-        _showToast(_viewModel.error ?? 'Unable to save user.');
+        showApiErrorFeedback(_viewModel.error ?? 'Unable to save user.');
         return;
       }
-      _showToast(response.message);
       router.pop(true);
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
-  }
-
-  void _showToast(String message) {
-    Fluttertoast.showToast(
-      msg: message,
-      toastLength: Toast.LENGTH_LONG,
-      gravity: ToastGravity.BOTTOM,
-      webPosition: 'center',
-      timeInSecForIosWeb: 1,
-      backgroundColor: AppColors.primaryColor,
-      webBgColor: AppColors.primaryColorWebHex,
-      textColor: Colors.white,
-      fontSize: 16,
-    );
   }
 
   String _roleLabel(UserRole role) => switch (role) {

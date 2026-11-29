@@ -2,8 +2,9 @@ import 'package:board_cut/core/core.dart';
 import 'package:board_cut/features/layout_view/domain/usecases/get_sheet_by_id.dart';
 import 'package:board_cut/features/layout_view/domain/usecases/select_optimization_layout.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:fpdart/fpdart.dart';
+
+import '../../../../core/network/api_error_feedback.dart';
 
 import '../../data/model/optimization_material_group_model.dart';
 import '../../domain/usecases/get_material_group_by_id.dart';
@@ -101,7 +102,7 @@ class LayoutViewViewModel extends ChangeNotifier {
       );
     } catch (error) {
       final message = _errorMessage(error);
-      if (message.isNotEmpty) _showToast(message);
+      if (message.isNotEmpty) showApiErrorFeedback(message);
     } finally {
       if (showLoading) _isLoading = false;
       notifyListeners();
@@ -111,14 +112,16 @@ class LayoutViewViewModel extends ChangeNotifier {
   Future<void> fetchPieceProcessTypes() async {
     try {
       final result = await getPieceProcessTypes();
-      result.match((failure) => _showToast(failure.message), (processTypes) {
+      result.match((failure) => showApiErrorFeedback(failure.message), (
+        processTypes,
+      ) {
         _processTypes =
             processTypes.where((processType) => processType.isActive).toList()
               ..sort((a, b) => a.sequenceOrder.compareTo(b.sequenceOrder));
       });
     } catch (error) {
       final message = _errorMessage(error);
-      if (message.isNotEmpty) _showToast(message);
+      if (message.isNotEmpty) showApiErrorFeedback(message);
     } finally {
       notifyListeners();
     }
@@ -166,21 +169,23 @@ class LayoutViewViewModel extends ChangeNotifier {
         status: status,
       );
       final response = result.match((failure) {
-        _showToast(failure.message);
+        showApiErrorFeedback(failure.message);
         return null;
       }, (response) => response);
 
       if (response == null) return;
       if (!response.success) {
-        if (response.message.isNotEmpty) _showToast(response.message);
+        if (response.message.isNotEmpty) {
+          showApiErrorFeedback(response.message);
+        }
         return;
       }
 
-      _showToast(response.message);
+      showApiSuccessFeedback(response.message);
       await fetchMaterialGroupById(showLoading: false);
     } catch (error) {
       final message = _errorMessage(error);
-      if (message.isNotEmpty) _showToast(message);
+      if (message.isNotEmpty) showApiErrorFeedback(message);
     } finally {
       _isClassifyingRemainingArea = false;
       notifyListeners();
@@ -234,7 +239,7 @@ class LayoutViewViewModel extends ChangeNotifier {
       if (!allowedStatuses.contains(layout.status)) {
         const message =
             'This action is not available for the current layout status.';
-        _showToast(message);
+        showApiErrorFeedback(message);
         await fetchMaterialGroupById(showLoading: false);
         return;
       }
@@ -248,29 +253,15 @@ class LayoutViewViewModel extends ChangeNotifier {
         return;
       }
 
-      _showToast(response.message);
+      showApiSuccessFeedback(response.message);
       await fetchMaterialGroupById(showLoading: false);
     } catch (error) {
       final message = _errorMessage(error);
-      if (message.isNotEmpty) _showToast(message);
+      if (message.isNotEmpty) showApiErrorFeedback(message);
     } finally {
       _isUpdatingLayout = false;
       notifyListeners();
     }
-  }
-
-  void _showToast(String message) {
-    Fluttertoast.showToast(
-      msg: message,
-      toastLength: Toast.LENGTH_LONG,
-      gravity: ToastGravity.BOTTOM,
-      webPosition: 'center',
-      timeInSecForIosWeb: 1,
-      backgroundColor: AppColors.primaryColor,
-      webBgColor: AppColors.primaryColorWebHex,
-      textColor: Colors.white,
-      fontSize: 16.0,
-    );
   }
 
   String _errorMessage(Object error) {

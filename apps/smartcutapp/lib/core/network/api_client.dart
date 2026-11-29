@@ -16,8 +16,14 @@ class ApiClient {
     String path, {
     dynamic data,
     Map<String, dynamic>? queryParameters,
+    Options? options,
   }) async {
-    return await dio.post(path, data: data, queryParameters: queryParameters);
+    return await dio.post(
+      path,
+      data: data,
+      queryParameters: queryParameters,
+      options: options,
+    );
   }
 
   Future<Response> patch(String path, {dynamic data}) async {

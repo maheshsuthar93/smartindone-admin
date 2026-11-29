@@ -11,8 +11,9 @@ import 'package:board_cut/features/projects/data/models/project_model.dart';
 import 'package:board_cut/features/projects/domain/usecases/get_projects.dart';
 import 'package:board_cut/shared/shared.dart';
 import 'package:flutter/material.dart';
-import 'package:fluttertoast/fluttertoast.dart';
 import 'package:provider/provider.dart';
+
+import '../../../../core/network/api_error_feedback.dart';
 
 class CreateOrderPage extends BaseStatefulScreen {
   const CreateOrderPage({super.key, this.order});
@@ -448,17 +449,6 @@ class _CreateOrderPageState extends BaseState<CreateOrderPage> {
       _showError(_viewModel.error ?? 'Unable to save order.');
       return;
     }
-    Fluttertoast.showToast(
-      msg:
-          _viewModel.message ??
-          (widget.isEditing
-              ? 'Order updated successfully'
-              : 'Order created successfully'),
-      gravity: ToastGravity.BOTTOM,
-      webPosition: 'center',
-      backgroundColor: AppColors.primaryColor,
-      webBgColor: AppColors.primaryColorWebHex,
-    );
     router.pop(true);
   }
 
@@ -488,13 +478,7 @@ class _CreateOrderPageState extends BaseState<CreateOrderPage> {
 
   void _showError(String message) {
     if (!mounted) return;
-    Fluttertoast.showToast(
-      msg: message,
-      gravity: ToastGravity.BOTTOM,
-      webPosition: 'center',
-      backgroundColor: AppColors.primaryColor,
-      webBgColor: AppColors.primaryColorWebHex,
-    );
+    showApiErrorFeedback(message);
   }
 
   @override

@@ -8,6 +8,16 @@ import 'package:flutter/material.dart';
 import '../../domain/usecases/generate_pieces_for_order.dart';
 import '../../domain/usecases/upload_items_by_order_id.dart';
 
+class PieceGenerationFeedback {
+  const PieceGenerationFeedback({
+    required this.isSuccess,
+    required this.message,
+  });
+
+  final bool isSuccess;
+  final String message;
+}
+
 class OrderDetailViewModel extends ChangeNotifier {
   OrderDetailViewModel({
     required this.getOrderById,
@@ -23,6 +33,7 @@ class OrderDetailViewModel extends ChangeNotifier {
   late String orderId;
   OrderDetailModel? _order;
   bool _isLoading = false;
+  bool _isGeneratingPieces = false;
   String? _error;
   List<OrderItemModel> _orderItems = [];
   final _limit = 10;
@@ -33,6 +44,8 @@ class OrderDetailViewModel extends ChangeNotifier {
   OrderDetailModel? get order => _order;
 
   bool get isLoading => _isLoading;
+
+  bool get isGeneratingPieces => _isGeneratingPieces;
 
   String? get error => _error;
 
@@ -48,16 +61,61 @@ class OrderDetailViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> generatePieceForOrderId() async {
+  Future<PieceGenerationFeedback?> generatePieceForOrderId() async {
+    if (_isGeneratingPieces) return null;
+    _isGeneratingPieces = true;
+    _error = null;
     notifyListeners();
-    final result = await generatePiecesForOrder(orderId: orderId);
 
-    result.match((failure) => _error = failure.message, (response) {
-      // Handle the response for generated pieces
-    });
+    try {
+      final result = await generatePiecesForOrder(orderId: orderId);
+      PieceGenerationFeedback? feedback;
+      result.match(
+        (failure) {
+          _error = failure.message;
+          feedback = PieceGenerationFeedback(
+            isSuccess: false,
+            message: failure.message,
+          );
+        },
+        (response) {
+          if (!response.success) {
+            _error = response.message;
+            feedback = PieceGenerationFeedback(
+              isSuccess: false,
+              message: response.message,
+            );
+            return;
+          }
+          final data = response.data;
+          final count = data is Map ? data['generatedPieces'] : null;
+          if (count is num) {
+            feedback = PieceGenerationFeedback(
+              isSuccess: true,
+              message: response.message,
+            );
+          } else {
+            _error = 'The server did not return the generated piece count.';
+            feedback = const PieceGenerationFeedback(
+              isSuccess: false,
+              message: 'The server did not return the generated piece count.',
+            );
+          }
+        },
+      );
 
-    _isLoading = false;
-    notifyListeners();
+      if (feedback?.isSuccess == true) {
+        await fetchItemsByOrderId(page: 1);
+        await fetchOrder();
+      }
+      return feedback;
+    } catch (error) {
+      _error = error.toString();
+      return PieceGenerationFeedback(isSuccess: false, message: _error!);
+    } finally {
+      _isGeneratingPieces = false;
+      notifyListeners();
+    }
   }
 
   Future<void> fetchItemsByOrderId({int page = 1}) async {

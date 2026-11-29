@@ -91,20 +91,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
                   ),
                 ),
                 Divider(color: AppColors.dividerColor, height: 20),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Order Items',
-                      style: AppTextStyle.labelLarge
-                          .responsive(context)
-                          .bold
-                          .copyWith(color: AppColors.textPrimary),
-                    ),
-                    _buildActions(),
-                  ],
-                ),
+                _orderItemsHeader(vm),
                 SizedBox(width: double.maxFinite, child: _items),
               ],
             ),
@@ -218,18 +205,22 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
     );
   }
 
-  Widget _buildActions() {
-    return Row(
+  Widget _buildActions(OrderDetailViewModel vm) {
+    return Wrap(
       spacing: 10,
+      runSpacing: 8,
+      alignment: WrapAlignment.end,
       children: [
-        // ButtonWidget.primary(
-        //   onPressed: () {
-        //     _vm.generatePieceForOrderId();
-        //   },
-        //   label: "Generate Pieces",
-        //   icon: Icons.add,
-        //   iconPosition: IconPosition.left,
-        // ),
+        ButtonWidget.primary(
+          onPressed: vm.isGeneratingPieces ? null : () => _generatePieces(vm),
+          label: vm.isGeneratingPieces
+              ? 'Generating Pieces...'
+              : 'Generate Missing Pieces',
+          icon: vm.isGeneratingPieces
+              ? Icons.hourglass_top
+              : Icons.auto_awesome,
+          iconPosition: IconPosition.left,
+        ),
         ButtonWidget.primary(
           onPressed: () {
             OptimizationsPageRoute(_vm.orderId).push(context);
@@ -255,6 +246,59 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
         ),
       ],
     );
+  }
+
+  Widget _orderItemsHeader(OrderDetailViewModel vm) => LayoutBuilder(
+    builder: (context, constraints) {
+      final title = Text(
+        'Order Items',
+        style: AppTextStyle.labelLarge
+            .responsive(context)
+            .bold
+            .copyWith(color: AppColors.textPrimary),
+      );
+      if (constraints.maxWidth < 850) {
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [title, const SizedBox(height: 10), _buildActions(vm)],
+        );
+      }
+      return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [title, _buildActions(vm)],
+      );
+    },
+  );
+
+  Future<void> _generatePieces(OrderDetailViewModel vm) async {
+    final shouldGenerate = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Generate missing pieces?'),
+        content: const Text(
+          'This will check every part in the order, keep existing pieces, and '
+          'create only the missing pieces.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Generate'),
+          ),
+        ],
+      ),
+    );
+    if (shouldGenerate != true || !mounted) return;
+
+    final feedback = await vm.generatePieceForOrderId();
+    if (!mounted || feedback == null) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(feedback.message)));
   }
 
   Future<void> _createItem() async {

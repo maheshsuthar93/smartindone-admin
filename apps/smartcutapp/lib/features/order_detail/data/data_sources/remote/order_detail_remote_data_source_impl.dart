@@ -70,6 +70,7 @@ class OrderDetailRemoteDataSourceImpl implements OrderDetailRemoteDataSource {
     try {
       final response = await apiClient.post(
         '/api/orders/$orderId/generate-pieces',
+        options: Options(extra: const {'skipApiFeedback': true}),
       );
 
       return ApiResponse.fromJson(response.data, (data) => data);
