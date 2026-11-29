@@ -146,10 +146,7 @@ class _DriversPageState extends BaseState<DriversPage> {
                                     onPressed: () async {
                                       final error = await vm.remove(d.id);
                                       if (error != null && context.mounted) {
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                              SnackBar(content: Text(error)),
-                                            );
+                                        showApiErrorFeedback(error);
                                       }
                                     },
                                   ),
@@ -184,10 +181,8 @@ class _DriversPageState extends BaseState<DriversPage> {
       ),
     );
     if (saved == true && mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(driver == null ? 'Driver created.' : 'Driver updated.'),
-        ),
+      showApiSuccessFeedback(
+        driver == null ? 'Driver created.' : 'Driver updated.',
       );
     }
   }

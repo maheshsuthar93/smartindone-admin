@@ -205,9 +205,7 @@ class _ProcessTypesPageState extends BaseState<ProcessTypesPage> {
   }
 
   void _showNotice(String message) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(message)));
+    showApiSuccessFeedback(message);
   }
 }
 

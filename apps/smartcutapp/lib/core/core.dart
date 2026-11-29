@@ -12,6 +12,7 @@ export 'network/api_response.dart';
 export 'network/paginated_result_model.dart';
 export 'network/meta_model.dart';
 export 'network/api_client.dart';
+export 'network/api_error_feedback.dart';
 export 'enums/enums.dart';
 export 'extensions/order_ext.dart';
 export 'extensions/project_ext.dart';

@@ -235,9 +235,7 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
           .firstOrNull
           ?.id;
       if (warehouseId == null) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('No destination warehouse available.')),
-        );
+        showApiErrorFeedback('No destination warehouse available.');
         return;
       }
       error = await vm.transfer(sheet.id, warehouseId);
@@ -245,8 +243,7 @@ class _PhysicalSheetsPageState extends BaseState<PhysicalSheetsPage> {
       error = await vm.action(sheet.id, action);
     }
     if (mounted && error != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(error)));
+      showApiErrorFeedback(error);
     }
   }
 

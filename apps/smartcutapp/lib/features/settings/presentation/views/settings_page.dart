@@ -62,9 +62,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
         height == null ||
         height < 50 ||
         height > 300) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid port and label size.')),
-      );
+      showApiErrorFeedback('Enter a valid port and label size.');
       return;
     }
     setState(() => _savingPrinterSettings = true);
@@ -81,9 +79,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
         setState(() {
           _printerStatus = _viewModel.printerStatus;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Printer settings saved.')),
-        );
+        showApiSuccessFeedback('Printer settings saved.');
       }
     } finally {
       if (mounted) setState(() => _savingPrinterSettings = false);
@@ -94,9 +90,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
     final ip = _printerIpController.text.trim();
     final port = int.tryParse(_printerPortController.text.trim());
     if (ip.isEmpty || port == null || port < 1 || port > 65535) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter a valid printer IP and port.')),
-      );
+      showApiErrorFeedback('Enter a valid printer IP and port.');
       return;
     }
     setState(() => _checkingPrinter = true);
@@ -104,28 +98,18 @@ class _SettingsPageState extends BaseState<SettingsPage> {
       await _viewModel.checkPrinterConnection(ipAddress: ip, port: port);
       if (mounted) {
         setState(() => _printerStatus = _viewModel.printerStatus);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Printer is reachable on the network.')),
-        );
+        showApiSuccessFeedback('Printer is reachable on the network.');
       }
     } on UnsupportedError {
       if (mounted) {
         setState(() => _printerStatus = _viewModel.printerStatus);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Direct printer checks require the native app.'),
-          ),
-        );
+        showApiErrorFeedback('Direct printer checks require the native app.');
       }
     } catch (_) {
       if (mounted) {
         setState(() => _printerStatus = _viewModel.printerStatus);
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text(
-              'Printer is not reachable. Check its IP and network.',
-            ),
-          ),
+        showApiErrorFeedback(
+          'Printer is not reachable. Check its IP and network.',
         );
       }
     } finally {
@@ -141,9 +125,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
     _labelWidthController.text = '100';
     _labelHeightController.text = '50';
     setState(() => _printerStatus = _viewModel.printerStatus);
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Saved printer settings removed.')),
-    );
+    showApiSuccessFeedback('Saved printer settings removed.');
   }
 
   @override
