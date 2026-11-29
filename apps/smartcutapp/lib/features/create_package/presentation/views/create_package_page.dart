@@ -68,8 +68,7 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
             final message = viewModel.error!;
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (!mounted) return;
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(message)));
+              showApiErrorFeedback(message);
               viewModel.clearError();
             });
           }
@@ -259,9 +258,7 @@ class _CreatePackagePageState extends BaseState<CreatePackagePage> {
     if (isSaved) {
       router.pop();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(_viewModel.error ?? 'Could not save package')),
-      );
+      showApiErrorFeedback(_viewModel.error ?? 'Could not save package');
     }
   }
 

@@ -268,12 +268,8 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
     if (saved == true && mounted) {
       await vm.fetchMaterials(page: vm.currentPage);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            material == null ? 'Material created.' : 'Material updated.',
-          ),
-        ),
+      showApiSuccessFeedback(
+        material == null ? 'Material created.' : 'Material updated.',
       );
     }
   }
@@ -304,8 +300,11 @@ class _MaterialsPageState extends BaseState<MaterialsPage> {
     if (shouldDelete != true) return;
     final error = await vm.removeMaterial(material.id);
     if (!mounted) return;
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(error ?? 'Material deleted.')));
+    if (error != null) {
+      showApiErrorFeedback(error);
+    } else {
+      showApiSuccessFeedback('Material deleted.');
+    }
   }
 }
 

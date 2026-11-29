@@ -390,8 +390,11 @@ class OrderDataSource extends DataTableSource {
     final resultMessage = status == 'APPROVED'
         ? 'Order approved successfully'
         : 'Order cancelled successfully';
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text(message ?? resultMessage)));
+    if (message != null) {
+      showApiErrorFeedback(message);
+    } else {
+      showApiSuccessFeedback(resultMessage);
+    }
   }
 
   void updateData(List<Map<String, dynamic>> newOrders) {

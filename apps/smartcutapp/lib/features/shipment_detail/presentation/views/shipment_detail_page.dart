@@ -36,8 +36,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
         builder: (context, viewModel, child) {
           if (viewModel.error != null) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
-              ScaffoldMessenger.of(context)
-                  .showSnackBar(SnackBar(content: Text(viewModel.error!)));
+              showApiErrorFeedback(viewModel.error!);
               viewModel.clearError();
             });
           }

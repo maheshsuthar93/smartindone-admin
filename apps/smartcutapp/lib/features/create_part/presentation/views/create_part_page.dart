@@ -294,8 +294,7 @@ class _CreatePartPageState extends BaseState<CreatePartPage> {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final material = _selectedMaterial;
     if (material == null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('Select a material')));
+      showApiErrorFeedback('Select a material');
       return;
     }
 
@@ -318,8 +317,7 @@ class _CreatePartPageState extends BaseState<CreatePartPage> {
 
     final saved = await vm.save(partId: widget.partId, data: request.toJson());
     if (!saved && mounted && vm.error != null) {
-      ScaffoldMessenger.of(context)
-          .showSnackBar(SnackBar(content: Text(vm.error!)));
+      showApiErrorFeedback(vm.error!);
     }
   }
 

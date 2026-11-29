@@ -272,9 +272,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
     );
     if (saved != true || !mounted) return;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Inventory updated successfully')),
-    );
+    showApiSuccessFeedback('Inventory updated successfully');
   }
 }
 

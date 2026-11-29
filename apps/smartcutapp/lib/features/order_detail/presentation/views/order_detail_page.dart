@@ -296,9 +296,11 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
 
     final feedback = await vm.generatePieceForOrderId();
     if (!mounted || feedback == null) return;
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text(feedback.message)));
+    if (feedback.isSuccess) {
+      showApiSuccessFeedback(feedback.message);
+    } else {
+      showApiErrorFeedback(feedback.message);
+    }
   }
 
   Future<void> _createItem() async {
