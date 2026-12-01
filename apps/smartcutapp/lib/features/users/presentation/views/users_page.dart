@@ -97,7 +97,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
               onClear: _clearFilters,
             ),
             const SizedBox(height: 16),
-            _boxSections(),
+            _boxSections(vm),
             const SizedBox(height: 16),
             SizedBox(
               width: double.maxFinite,
@@ -135,7 +135,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
         (_statusFilter == 'All Status' || _statusFilter == status);
   }
 
-  Widget _boxSections() {
+  Widget _boxSections(UsersViewModel vm) {
     return Row(
       spacing: 6,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -143,22 +143,22 @@ class _UsersPagePageState extends BaseState<UsersPage> {
         Expanded(
           child: BoxSection(
             label: "Total Users",
-            value: "1,200".toString(),
-            label2: '05 New, this month',
+            value: vm.totalUsers.toString(),
+            label2: '${vm.newUsersThisMonth} new this month',
           ),
         ),
         Expanded(
           child: BoxSection(
             label: "Active Users",
-            value: "2,100",
-            label2: '2 shipped, this month',
+            value: vm.activeUsers.toString(),
+            label2: 'Active accounts',
           ),
         ),
         Expanded(
           child: BoxSection(
-            label: "In Active Users",
-            value: "10",
-            label2: '10 order, this month',
+            label: "Inactive Users",
+            value: vm.inactiveUsers.toString(),
+            label2: '${vm.suspendedUsers} suspended',
           ),
         ),
       ],
