@@ -17,6 +17,7 @@ class UsersViewModel extends ChangeNotifier {
   int _currentPage = 1;
   int _totalCount = 0;
   int _totalPages = 0;
+  Map<String, dynamic> _analytics = {};
 
   final int _limit = 10;
 
@@ -30,6 +31,10 @@ class UsersViewModel extends ChangeNotifier {
   int get totalUsers => _totalCount;
   int get currentPage => _currentPage;
   int get totalPages => _totalPages;
+  int get activeUsers => _analytics['activeUsers'] as int? ?? 0;
+  int get inactiveUsers => _analytics['inactiveUsers'] as int? ?? 0;
+  int get suspendedUsers => _analytics['suspendedUsers'] as int? ?? 0;
+  int get newUsersThisMonth => _analytics['newUsersThisMonth'] as int? ?? 0;
 
   int rowsPerPage(bool isSmallScreen) => isSmallScreen ? 5 : 8;
   String _sortBy = "name";
@@ -53,6 +58,7 @@ class UsersViewModel extends ChangeNotifier {
       _currentPage = response.page;
       _totalCount = response.total;
       _totalPages = response.totalPages;
+      _analytics = response.analytics ?? {};
     });
 
     _isLoading = false;

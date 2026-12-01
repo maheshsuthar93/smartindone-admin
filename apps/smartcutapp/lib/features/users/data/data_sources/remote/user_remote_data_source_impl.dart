@@ -21,14 +21,12 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
 
       final apiResponse = ApiResponse<List<UserModel>>.fromJson(
         response.data,
-        (data) => (data as List)
-            .map((item) {
-              final json = Map<String, dynamic>.from(item as Map);
-              // Global super-admin accounts have no company relation.
-              json['companyId'] ??= '';
-              return UserModel.fromJson(json);
-            })
-            .toList(),
+        (data) => (data as List).map((item) {
+          final json = Map<String, dynamic>.from(item as Map);
+          // Global super-admin accounts have no company relation.
+          json['companyId'] ??= '';
+          return UserModel.fromJson(json);
+        }).toList(),
       );
 
       if (!apiResponse.success) {
@@ -42,6 +40,7 @@ class UserRemoteDataSourceImpl implements UserRemoteDataSource {
         page: meta.page,
         total: meta.total,
         totalPages: meta.totalPages,
+        analytics: meta.analytics,
       );
     } on DioException {
       rethrow;
