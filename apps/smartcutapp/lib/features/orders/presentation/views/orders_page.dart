@@ -158,6 +158,7 @@ class _OrdersPageState extends BaseState<OrdersPage> {
             label: "Total Orders",
             value: "${vm.totalOrders}".toString(),
             label2: '05 New, this month',
+            borderColor: AppColors.primaryColor,
           ),
         ),
         Expanded(
@@ -165,6 +166,7 @@ class _OrdersPageState extends BaseState<OrdersPage> {
             label: "In Progress",
             value: "${vm.totalActiveOrder}".toString(),
             label2: '2 shipped, this month',
+            borderColor: AppColors.infoColor,
           ),
         ),
         Expanded(
@@ -172,6 +174,7 @@ class _OrdersPageState extends BaseState<OrdersPage> {
             label: "Completed",
             value: "${vm.totalCompleteOrder}".toString(),
             label2: '10 order, this month',
+            borderColor: AppColors.successColor,
           ),
         ),
       ],

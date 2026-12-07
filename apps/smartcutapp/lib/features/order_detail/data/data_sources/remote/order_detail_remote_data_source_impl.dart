@@ -3,6 +3,8 @@ import 'package:board_cut/features/order_detail/data/model/model.dart';
 import 'package:board_cut/features/order_detail/data/model/order_item_model.dart';
 import 'package:dio/dio.dart';
 
+import 'dart:typed_data';
+
 import 'order_detail_remote_data_source.dart';
 
 class OrderDetailRemoteDataSourceImpl implements OrderDetailRemoteDataSource {
@@ -77,6 +79,15 @@ class OrderDetailRemoteDataSourceImpl implements OrderDetailRemoteDataSource {
     } on DioException {
       rethrow;
     }
+  }
+
+  @override
+  Future<Uint8List> downloadItemsTemplate() async {
+    final response = await apiClient.dio.get<List<int>>(
+      '/api/order-items/template',
+      options: Options(responseType: ResponseType.bytes),
+    );
+    return Uint8List.fromList(response.data ?? const <int>[]);
   }
 
   @override

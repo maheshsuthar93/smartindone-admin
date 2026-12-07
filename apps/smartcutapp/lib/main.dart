@@ -75,6 +75,7 @@ Future<void> init() async {
   initFactories();
   initMachines();
   initCompanies();
+  initSubscriptionManagement();
   initProcessTypes();
   initProjects();
   initCustomers();

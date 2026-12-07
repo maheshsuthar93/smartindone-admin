@@ -7,27 +7,37 @@ class BoxSection extends StatelessWidget {
     required this.label,
     required this.value,
     this.label2 = '',
+    this.borderColor,
   });
 
   final String label;
   final String label2;
   final String value;
+  final Color? borderColor;
 
   @override
   Widget build(BuildContext context) {
-    return _boxSection(label: label, label2: label2, value: value);
+    return _boxSection(
+      label: label,
+      label2: label2,
+      value: value,
+      borderColor: borderColor,
+    );
   }
 
   Widget _boxSection({
     required String label,
     required String value,
     required String label2,
+    required Color? borderColor,
   }) {
-    return Card(
-      color: AppColors.surfaceColor,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(
+          color: borderColor?.withValues(alpha: .14) ?? AppColors.borderColor,
+        ),
       ),
       child: Padding(
         padding: EdgeInsets.all(20),

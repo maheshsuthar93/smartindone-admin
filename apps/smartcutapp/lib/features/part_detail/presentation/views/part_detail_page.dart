@@ -115,7 +115,7 @@ class _PartDetailPageState extends BaseState<PartDetailPage> {
   }
 
   Widget partDetailCard() {
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -163,7 +163,7 @@ class _PartDetailPageState extends BaseState<PartDetailPage> {
         ? 'None'
         : edges.map((edge) => edge?.toString() ?? '—').join(' - ');
 
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -207,7 +207,7 @@ class _PartDetailPageState extends BaseState<PartDetailPage> {
   }
 
   Widget _noteCard() {
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),

@@ -1,10 +1,13 @@
 import 'package:board_cut/core/core.dart';
 import 'package:board_cut/core/core_injection.dart';
+import 'package:board_cut/core/auth/role_access.dart';
 import 'package:board_cut/features/dashboard/data/models/dashboard_order_model.dart';
 import 'package:board_cut/features/dashboard/presentation/viewmodels/dashboard_view_model.dart';
+import 'package:board_cut/features/subscription_management/presentation/widgets/super_admin_dashboard_panel.dart';
 import 'package:board_cut/shared/shared.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
@@ -18,9 +21,28 @@ class DashboardPage extends BaseStatefulScreen {
 class _DashboardPageState extends BaseState<DashboardPage> {
   int? _sortColumnIndex;
   final bool _sortAscending = true;
+  UserRole? _role;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRole();
+  }
+
+  Future<void> _loadRole() async {
+    final storedRole = await sl<FlutterSecureStorage>().read(
+      key: 'auth_user_role',
+    );
+    if (!mounted) return;
+    setState(() => _role = userRoleFromApi(storedRole));
+  }
 
   @override
   Widget buildResponsive(BuildContext context, ScreenType screenType) {
+    if (_role == null) return const Center(child: CircularProgressIndicator());
+    if (_role == UserRole.superAdmin) {
+      return const SingleChildScrollView(child: SuperAdminDashboardPanel());
+    }
     return ChangeNotifierProvider(
       create: (_) => sl<DashboardViewModel>()
         ..fetchDashboardAnalytics()
@@ -291,65 +313,65 @@ class _DashboardPageState extends BaseState<DashboardPage> {
     );
   }
 
-  Widget _metricCard(_DashboardMetric metric, {required bool compact}) => Card(
-    color: AppColors.surfaceColor,
-    margin: EdgeInsets.zero,
-    elevation: 0,
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(14),
-      side: BorderSide(color: metric.color.withValues(alpha: .14)),
-    ),
-    child: Padding(
-      padding: EdgeInsets.all(compact ? 11 : 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+  Widget _metricCard(_DashboardMetric metric, {required bool compact}) =>
+      BorderedPanel(
+        color: AppColors.surfaceColor,
+        margin: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppSize.borderRadius),
+          side: BorderSide(color: metric.color.withValues(alpha: .14)),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(compact ? 11 : 14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: compact ? 32 : 36,
-                height: compact ? 32 : 36,
-                decoration: BoxDecoration(
-                  color: metric.color.withValues(alpha: .10),
-                  borderRadius: BorderRadius.circular(11),
-                ),
-                child: Icon(
-                  metric.icon,
-                  color: metric.color,
-                  size: compact ? 18 : 20,
+              Row(
+                children: [
+                  Container(
+                    width: compact ? 32 : 36,
+                    height: compact ? 32 : 36,
+                    decoration: BoxDecoration(
+                      color: metric.color.withValues(alpha: .10),
+                      borderRadius: BorderRadius.circular(11),
+                    ),
+                    child: Icon(
+                      metric.icon,
+                      color: metric.color,
+                      size: compact ? 18 : 20,
+                    ),
+                  ),
+                  const Spacer(),
+                  Text(
+                    '${metric.value}',
+                    style: AppTextStyle.titleSmall.bold.copyWith(
+                      color: AppColors.textPrimary,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: compact ? 8 : 12),
+              Text(
+                metric.label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.labelMedium.semiBold.copyWith(
+                  color: AppColors.textPrimary,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 2),
               Text(
-                '${metric.value}',
-                style: AppTextStyle.titleSmall.bold.copyWith(
-                  color: AppColors.textPrimary,
+                metric.detail,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyle.labelSmall.regular.copyWith(
+                  color: AppColors.textMuted,
                 ),
               ),
             ],
           ),
-          SizedBox(height: compact ? 8 : 12),
-          Text(
-            metric.label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyle.labelMedium.semiBold.copyWith(
-              color: AppColors.textPrimary,
-            ),
-          ),
-          const SizedBox(height: 2),
-          Text(
-            metric.detail,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: AppTextStyle.labelSmall.regular.copyWith(
-              color: AppColors.textMuted,
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
+        ),
+      );
 
   Widget _newOrdersChart(DashboardViewModel vm, {double height = 195}) {
     final ordersByDay = <DateTime, int>{};
@@ -367,12 +389,11 @@ class _DashboardPageState extends BaseState<DashboardPage> {
       (max, day) => ordersByDay[day]! > max ? ordersByDay[day]! : max,
     );
 
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       margin: EdgeInsets.zero,
-      elevation: 0,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppSize.borderRadius),
         side: BorderSide(color: AppColors.dividerColor),
       ),
       child: Padding(
@@ -577,12 +598,11 @@ class _DashboardPageState extends BaseState<DashboardPage> {
     required String title,
     required int total,
     required List<_StatusMetric> rows,
-  }) => Card(
+  }) => BorderedPanel(
     color: AppColors.surfaceColor,
     margin: EdgeInsets.zero,
-    elevation: 0,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(14),
+      borderRadius: BorderRadius.circular(AppSize.borderRadius),
       side: BorderSide(color: AppColors.dividerColor),
     ),
     child: Padding(

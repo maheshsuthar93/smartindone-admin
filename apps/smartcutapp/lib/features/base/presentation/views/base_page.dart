@@ -298,6 +298,10 @@ class _BasePageState extends BaseState<BasePage> {
       'companies' => 'Companies',
       'process-types' => 'Process types',
       'settings' => 'Settings',
+      'subscription-management' => 'Subscriptions',
+      'subscription-plans' => 'Subscription Plans',
+      'company-subscriptions' => 'Company Subscriptions',
+      'my-subscription' => 'My Subscription',
       _ => 'Dashboard',
     };
   }
@@ -356,10 +360,21 @@ class _DrawerWidgetState extends State<DrawerWidget> {
   bool _canAccess(String module) {
     final role = _role;
     if (role == null) return false;
+    if (module == 'subscription-management') {
+      return role == UserRole.superAdmin;
+    }
+    if (module == 'my-subscription') {
+      return role == UserRole.admin;
+    }
+    if (module == 'companies') {
+      return role == UserRole.superAdmin;
+    }
     if (role == UserRole.superAdmin &&
         _activeCompanyId == null &&
         module != 'users' &&
-        module != 'companies') {
+        module != 'companies' &&
+        module != 'dashboard' &&
+        module != 'subscription-management') {
       return false;
     }
     return canAccessModule(
@@ -516,11 +531,34 @@ class _DrawerWidgetState extends State<DrawerWidget> {
                 routeKey: 'companies',
               ),
               _DrawerLink(
+                'subscription-management',
+                'Subscription Plans',
+                Icons.sell_outlined,
+                () => const SubscriptionPlansPageRoute().go(context),
+                routeKey: 'subscription-plans',
+              ),
+              _DrawerLink(
+                'subscription-management',
+                'Company Subscriptions',
+                Icons.card_membership_outlined,
+                () => const CompanySubscriptionsPageRoute().go(context),
+                routeKey: 'company-subscriptions',
+              ),
+              _DrawerLink(
                 'settings',
                 'Settings',
                 Icons.settings,
                 () => SettingsPageRoute().go(context),
                 routeKey: 'settings',
+              ),
+            ]),
+            _DrawerGroup('Account', [
+              _DrawerLink(
+                'my-subscription',
+                'My Subscription',
+                Icons.receipt_long_outlined,
+                () => const MySubscriptionPageRoute().go(context),
+                routeKey: 'my-subscription',
               ),
             ]),
           ]
@@ -672,10 +710,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
     style: AppTextStyle.labelSmall
         .responsive(context)
         .regular
-        .copyWith(
-          color: AppColors.white.withValues(alpha: 0.7),
-          height: 1.3,
-        ),
+        .copyWith(color: AppColors.white.withValues(alpha: 0.7), height: 1.3),
   );
 
   Widget _collapseButton({required bool isOpen}) => IconButton(
@@ -725,7 +760,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
             child: Row(
               children: [
                 SizedBox(
-                  width: 64 - 16,
+                  width: 56 - 16,
                   child: const Icon(
                     Icons.logout,
                     size: 18,
@@ -756,7 +791,7 @@ class _DrawerWidgetState extends State<DrawerWidget> {
     return SideMenu(
       controller: _controller,
       mode: SideMenuMode.open,
-      minWidth: 64,
+      minWidth: 56,
       maxWidth: widget.isMobileDrawer ? mobileWidth : 200,
       hasResizer: false,
       hasResizerToggle: false,

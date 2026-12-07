@@ -75,7 +75,7 @@ class _ShopFloorPageState extends BaseState<ShopFloorPage> {
                 left: 16,
                 right: 16,
                 bottom: 16,
-                child: Card(
+                child: BorderedPanel(
                   child: Padding(
                     padding: EdgeInsets.all(12),
                     child: Text(
@@ -152,8 +152,12 @@ class _ShopFloorPageState extends BaseState<ShopFloorPage> {
     );
   }
 
-  Widget _scanCard(BuildContext context, ShopFloorViewModel vm) => Card(
-    color: AppColors.surfaceColor,
+  Widget _scanCard(BuildContext context, ShopFloorViewModel vm) => Container(
+    decoration: BoxDecoration(
+      color: AppColors.surfaceColor,
+      borderRadius: BorderRadius.circular(AppSize.borderRadius),
+      border: Border.all(color: AppColors.primaryColor.withValues(alpha: .14)),
+    ),
     child: Padding(
       padding: const EdgeInsets.all(16),
       child: LayoutBuilder(
@@ -224,8 +228,12 @@ class _ShopFloorPageState extends BaseState<ShopFloorPage> {
         ? 0.0
         : completedCount / piece.processes.length;
 
-    return Card(
-      color: AppColors.surfaceColor,
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
+        borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.infoColor.withValues(alpha: .14)),
+      ),
       child: Padding(
         padding: EdgeInsets.all(isSmall ? 14 : 20),
         child: Column(
@@ -512,7 +520,7 @@ class _ShopFloorPageState extends BaseState<ShopFloorPage> {
     BuildContext context,
     String message, {
     required bool isError,
-  }) => Card(
+  }) => BorderedPanel(
     color: AppColors.surfaceColor,
     child: Padding(
       padding: const EdgeInsets.all(14),

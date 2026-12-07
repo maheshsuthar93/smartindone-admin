@@ -174,7 +174,7 @@ class _ProjectDetailPageState extends BaseState<ProjectDetailPage> {
   Widget _detailCard(String title, List<Widget> items, bool isSmallScreen) {
     return SizedBox(
       width: isSmallScreen ? double.infinity : 480,
-      child: Card(
+      child: BorderedPanel(
         color: AppColors.surfaceColor,
         child: Padding(
           padding: const EdgeInsets.all(16),

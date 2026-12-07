@@ -48,3 +48,9 @@ Typed routes are declared in `core/router/app_routes.dart`; route configuration 
 ## Reusable sheet viewer
 
 `packages/sheet_viewer/lib/sheet_viewer.dart` is the package entry point. Its implementation is grouped under `lib/src/` by controllers, models, rendering, interactions, themes, utilities, and widgets. Keep app-specific business rules outside the reusable package.
+
+## Entry points and feature references
+
+The app boots from `apps/smartcutapp/lib/main.dart`, awaiting core registration through `initCore()` before registering features and mounting the router. Feature implementations vary in depth. Smaller existing features can have a direct data source and view model, while multi-operation features commonly use the full domain layer.
+
+See [folder structure](folder_structure.md) for ownership, [feature patterns](patterns.md) for a change walkthrough, and [dependency injection](dependency_injection.md) for lifecycle details.

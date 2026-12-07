@@ -2,6 +2,8 @@ import 'package:board_cut/core/core.dart';
 import 'package:board_cut/features/item_detail/data/model/part_model.dart';
 import 'package:dio/dio.dart';
 
+import 'dart:typed_data';
+
 import '../../model/order_item_details_model.dart';
 import 'item_detail_remote_data_source.dart';
 
@@ -76,5 +78,14 @@ class ItemDetailRemoteDataSourceImpl implements ItemDetailRemoteDataSource {
     } on DioException {
       rethrow;
     }
+  }
+
+  @override
+  Future<Uint8List> downloadPartsTemplate() async {
+    final response = await apiClient.dio.get<List<int>>(
+      '/api/order-item-parts/template',
+      options: Options(responseType: ResponseType.bytes),
+    );
+    return Uint8List.fromList(response.data ?? const <int>[]);
   }
 }

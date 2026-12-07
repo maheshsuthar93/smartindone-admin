@@ -389,7 +389,7 @@ class _LayoutViewPageState extends BaseState<LayoutViewPage> {
     final utilization = selectedSheet.utilizationPercent?.clamp(0.0, 100.0);
     final unusedPercent = utilization == null ? null : 100 - utilization;
 
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),

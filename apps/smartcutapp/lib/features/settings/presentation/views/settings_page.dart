@@ -211,7 +211,7 @@ class _SettingsPageState extends BaseState<SettingsPage> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final useSingleColumn = constraints.maxWidth < 560;
-        return Card(
+        return BorderedPanel(
           color: AppColors.surfaceColor,
           child: Padding(
             padding: const EdgeInsets.all(16),

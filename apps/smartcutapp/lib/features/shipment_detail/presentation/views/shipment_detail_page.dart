@@ -121,7 +121,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
                   itemCount: viewModel.shipmentPackages.length,
                   itemBuilder: (context, index) {
                     final package = viewModel.shipmentPackages[index];
-                    return Card(
+                    return BorderedPanel(
                       color: AppColors.surfaceColor, // color of grid items
                       child: InkWell(
                         onTap: () {
@@ -266,7 +266,7 @@ class _ShipmentDetailPageState extends BaseState<ShipmentDetailPage> {
   }
 
   Widget _infoCard({required String title, required List<Widget> details}) =>
-      Card(
+      BorderedPanel(
         color: AppColors.surfaceColor,
         child: Padding(
           padding: const EdgeInsets.all(16),

@@ -19,6 +19,7 @@ export 'presentation/widgets/process_status/process_status_widget.dart';
 export 'presentation/widgets/icon_label/icon_label.dart';
 export 'presentation/widgets/info_card/info_card_widget.dart';
 export 'presentation/widgets/box_section/box_section.dart';
+export 'presentation/widgets/bordered_panel/bordered_panel.dart';
 export 'presentation/widgets/on_tap/on_tap.dart';
 export 'presentation/widgets/table_header/table_header.dart';
 export 'presentation/widgets/table_value/table_value.dart';

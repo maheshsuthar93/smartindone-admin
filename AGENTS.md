@@ -1,31 +1,19 @@
 # Repository Agent Guide
 
-## Repository map
+- `apps/smartcutapp/` owns the Flutter admin app. Read its [agent guide](apps/smartcutapp/AGENTS.md) before changing app code.
+- `packages/sheet_viewer/` owns the reusable viewer. Read its [agent guide](packages/sheet_viewer/AGENTS.md) before changing package code.
+- `docs/` contains architecture and workflow references. Keep commands scoped to the app or package that owns the change.
 
-- `apps/smartcutapp/` is the main Flutter application.
-- `packages/sheet_viewer/` is a reusable Flutter package used by the app.
-- `docs/` contains architecture and workflow reference material.
+Read [project-specific rules](PROJECT_AGENT_RULES.md) alongside this guide. Follow the closest nested guide for conventions specific to that subtree.
 
-Read the closest nested `AGENTS.md` before changing files in a subtree. The app and package have their own instructions.
+| Work | Read first |
+| --- | --- |
+| Feature or architecture | [Architecture](docs/architecture.md), [folders](docs/folder_structure.md), [patterns](docs/patterns.md) |
+| State, services, or routing | [State](docs/state_management.md), [injection](docs/dependency_injection.md), [routing](docs/navigation.md) |
+| API or model change | [Networking](docs/networking.md) |
+| UI change | [Design system](docs/design_system.md), [accessibility](docs/accessibility.md), and [Figma](docs/figma.md) when a design is supplied |
+| Scope and validation | [Tickets](docs/tickets.md), [testing](docs/testing.md) |
 
-## General practices
+Keep changes in the owning feature or package. Follow adjacent naming, formatting, and error handling. Update source declarations and regenerate companions when generated code needs to change. Verify API details against the backend contract and record unresolved assumptions.
 
-- Keep changes within the feature or package that owns the behavior.
-- Follow existing naming, formatting, state management, and error handling in nearby code.
-- Avoid unrelated cleanup and do not edit generated files by hand when a source file can be changed and code generation run instead.
-- Keep API details and assumptions explicit; do not invent endpoints or payload fields when the contract is unknown.
-- Update documentation when an architectural convention changes.
-
-## Validation
-
-- Format changed Dart files.
-- Run the narrowest useful analyzer or tests when the task asks for verification or when implementation changes need validation.
-- Report what was run and any environment limitation.
-
-## Documentation
-
-- Keep the workspace `README.md` and this `AGENTS.md` at the repository root.
-- Keep architecture and reusable workflow documentation under `docs/`.
-- Before changing app or package code, read the closest nested `AGENTS.md`; keep those guides beside the code they govern.
-- When documenting a workflow, name the source directories and layer responsibilities, explain data flow and dependency registration points, keep commands scoped to the owning app or package, and update examples when the structure changes.
-- Treat the architecture notes as descriptive of the current implementation. Call out unknown API contracts instead of guessing fields or endpoints.
+Format changed Dart files. Use focused tests or analysis appropriate to the change and report results and environment limitations. For documentation changes, verify references, paths, and commands against the repository.

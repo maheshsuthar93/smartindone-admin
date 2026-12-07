@@ -108,6 +108,7 @@ class _CustomersPageState extends BaseState<CustomersPage> {
             label: "Total Customers",
             value: "${vm.totalCustomers}".toString(),
             label2: '05 New, this month',
+            borderColor: AppColors.primaryColor,
           ),
         ),
         Expanded(
@@ -115,6 +116,7 @@ class _CustomersPageState extends BaseState<CustomersPage> {
             label: "Active Customers",
             value: "${vm.totalActiveCustomers}".toString(),
             label2: '2 shipped, this month',
+            borderColor: AppColors.successColor,
           ),
         ),
         Expanded(
@@ -122,6 +124,7 @@ class _CustomersPageState extends BaseState<CustomersPage> {
             label: "In Active Customers",
             value: "${vm.totalInActiveCustomers}".toString(),
             label2: '10 order, this month',
+            borderColor: AppColors.warningColor,
           ),
         ),
       ],

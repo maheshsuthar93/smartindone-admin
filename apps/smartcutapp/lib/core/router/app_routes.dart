@@ -133,6 +133,15 @@ part of 'route_config.dart';
       ],
     ),
     TypedGoRoute<SettingsPageRoute>(path: '/settings', routes: []),
+    TypedGoRoute<SubscriptionManagementPageRoute>(
+      path: '/subscription-management',
+    ),
+    TypedGoRoute<SubscriptionPlansPageRoute>(path: '/subscription-plans'),
+    TypedGoRoute<CompanySubscriptionsPageRoute>(path: '/company-subscriptions'),
+    TypedGoRoute<MySubscriptionPageRoute>(path: '/my-subscription'),
+    TypedGoRoute<SubscriptionModalRoute>(
+      path: '/subscription-dialog/:requestId',
+    ),
   ],
 )
 class BasePageRoute extends ShellRouteData {
@@ -539,6 +548,61 @@ class SettingsPageRoute extends GoRouteData with $SettingsPageRoute {
   Widget build(BuildContext context, GoRouterState state) {
     return const SettingsPage();
   }
+}
+
+@immutable
+class SubscriptionManagementPageRoute extends GoRouteData
+    with $SubscriptionManagementPageRoute {
+  const SubscriptionManagementPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SubscriptionManagementPage();
+}
+
+@immutable
+class SubscriptionPlansPageRoute extends GoRouteData
+    with $SubscriptionPlansPageRoute {
+  const SubscriptionPlansPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SubscriptionManagementPage(
+        section: SubscriptionManagementSection.plans,
+      );
+}
+
+@immutable
+class CompanySubscriptionsPageRoute extends GoRouteData
+    with $CompanySubscriptionsPageRoute {
+  const CompanySubscriptionsPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SubscriptionManagementPage(
+        section: SubscriptionManagementSection.companySubscriptions,
+      );
+}
+
+@immutable
+class MySubscriptionPageRoute extends GoRouteData
+    with $MySubscriptionPageRoute {
+  const MySubscriptionPageRoute();
+
+  @override
+  Widget build(BuildContext context, GoRouterState state) =>
+      const SubscriptionManagementPage(companyPortal: true);
+}
+
+@immutable
+class SubscriptionModalRoute extends GoRouteData with $SubscriptionModalRoute {
+  const SubscriptionModalRoute({required this.requestId});
+
+  final String requestId;
+
+  @override
+  Page<void> buildPage(BuildContext context, GoRouterState state) =>
+      DialogPage(builder: (_) => SubscriptionModalHost(requestId: requestId));
 }
 
 @immutable

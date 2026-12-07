@@ -145,6 +145,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
             label: "Total Users",
             value: vm.totalUsers.toString(),
             label2: '${vm.newUsersThisMonth} new this month',
+            borderColor: AppColors.primaryColor,
           ),
         ),
         Expanded(
@@ -152,6 +153,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
             label: "Active Users",
             value: vm.activeUsers.toString(),
             label2: 'Active accounts',
+            borderColor: AppColors.successColor,
           ),
         ),
         Expanded(
@@ -159,6 +161,7 @@ class _UsersPagePageState extends BaseState<UsersPage> {
             label: "Inactive Users",
             value: vm.inactiveUsers.toString(),
             label2: '${vm.suspendedUsers} suspended',
+            borderColor: AppColors.warningColor,
           ),
         ),
       ],

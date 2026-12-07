@@ -78,7 +78,7 @@ class _DriversPageState extends BaseState<DriversPage> {
                   ),
                   const SizedBox(height: 16),
                   if (model.error != null)
-                    Card(
+                    BorderedPanel(
                       child: Padding(
                         padding: const EdgeInsets.all(12),
                         child: Text(model.error!),

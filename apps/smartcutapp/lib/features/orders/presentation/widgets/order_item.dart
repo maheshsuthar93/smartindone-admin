@@ -1,3 +1,4 @@
+import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
 import 'package:board_cut/core/core.dart';
 
@@ -8,9 +9,8 @@ class OrderItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BorderedPanel(
       margin: const EdgeInsets.symmetric(vertical: 8),
-      elevation: 0,
       color: AppColors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -48,9 +48,10 @@ class OrderItem extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('name',
+                        Text(
+                          'name',
 
-                            //style: AppTextStyle.mediumBlackBold
+                          //style: AppTextStyle.mediumBlackBold
                         ),
                       ],
                     ),

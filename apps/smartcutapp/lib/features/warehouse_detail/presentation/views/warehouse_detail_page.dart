@@ -71,7 +71,7 @@ class _WarehouseDetailPageState extends BaseState<WarehouseDetailPage> {
   Widget _warehouseCard(WarehouseModel warehouse) {
     final statusLabel = _statusLabel(warehouse.status);
     final statusColor = _statusColor(warehouse.status);
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
@@ -209,7 +209,7 @@ class _WarehouseDetailPageState extends BaseState<WarehouseDetailPage> {
     );
   }
 
-  Widget _metricCard(_MetricData metric) => Card(
+  Widget _metricCard(_MetricData metric) => BorderedPanel(
     color: AppColors.surfaceColor,
     margin: EdgeInsets.zero,
     shape: RoundedRectangleBorder(

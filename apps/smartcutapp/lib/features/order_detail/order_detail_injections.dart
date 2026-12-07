@@ -9,6 +9,7 @@ import 'data/repositories/order_detail_repository_impl.dart';
 import 'domain/repositories/order_detail_repository.dart';
 import 'domain/usecases/generate_pieces_for_order.dart';
 import 'domain/usecases/upload_items_by_order_id.dart';
+import 'domain/usecases/download_items_template.dart';
 
 Future<void> initOrderDetail() async {
   // ---------------- DATA ----------------
@@ -25,6 +26,7 @@ Future<void> initOrderDetail() async {
   sl.registerLazySingleton(() => GetItemsByOrderId(sl()));
   sl.registerLazySingleton(() => GeneratePiecesForOrder(sl()));
   sl.registerLazySingleton(() => UploadItemsByOrderId(sl()));
+  sl.registerLazySingleton(() => DownloadItemsTemplate(sl()));
 
   // ---------------- PRESENTATION ----------------
   sl.registerFactory(
@@ -33,6 +35,7 @@ Future<void> initOrderDetail() async {
       getItemsByOrderId: sl(),
       generatePiecesForOrder: sl(),
       uploadItemsByOrderId: sl(),
+      downloadItemsTemplateUseCase: sl(),
     ),
   );
 }

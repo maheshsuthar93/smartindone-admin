@@ -174,6 +174,7 @@ class _OptimizationsPageState extends BaseState<OptimizationsPage> {
         decoration: BoxDecoration(
           color: AppColors.surfaceColor,
           borderRadius: BorderRadius.circular(AppSize.borderRadius),
+          border: Border.all(color: AppColors.borderColor),
         ),
         child: Text(
           'No optimizations yet. Run an order optimization to create one.',
@@ -196,11 +197,11 @@ class _OptimizationsPageState extends BaseState<OptimizationsPage> {
           return SizedBox(
             height: 112,
             width: 280,
-            child: Card(
-              color: AppColors.surfaceColor,
-              shape: RoundedRectangleBorder(
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColors.surfaceColor,
                 borderRadius: BorderRadius.circular(AppSize.borderRadius),
-                side: BorderSide(
+                border: Border.all(
                   color: isSelected
                       ? AppColors.primaryColor
                       : AppColors.dividerColor,
@@ -303,10 +304,11 @@ class _OptimizationsPageState extends BaseState<OptimizationsPage> {
       (total, group) => total + (group.pieceCount ?? 0),
     );
 
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),

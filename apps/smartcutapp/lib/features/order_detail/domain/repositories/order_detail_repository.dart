@@ -3,6 +3,8 @@ import 'package:board_cut/features/order_detail/data/model/model.dart';
 import 'package:board_cut/features/order_detail/data/model/order_item_model.dart';
 import 'package:fpdart/fpdart.dart';
 
+import 'dart:typed_data';
+
 abstract class OrderDetailRepository {
   Future<Either<Failure, OrderDetailModel>> getOrderById(String id);
 
@@ -13,6 +15,8 @@ abstract class OrderDetailRepository {
   });
 
   Future<Either<Failure, ApiResponse>> generatePiecesForOrder(String orderId);
+
+  Future<Either<Failure, Uint8List>> downloadItemsTemplate();
 
   Future<Either<Failure, ApiResponse>> uploadItemsByOrderId({
     required dynamic data,

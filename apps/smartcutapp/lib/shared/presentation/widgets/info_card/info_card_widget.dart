@@ -35,8 +35,8 @@ class InfoCardWidget extends StatelessWidget {
               color: Color(0xFFEAF2FF),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
-              Icons.info_outline_rounded,
+            child: Icon(
+              icon,
               color: Color(0xFF2563EB),
             ),
           ),
@@ -48,7 +48,7 @@ class InfoCardWidget extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'About these settings',
+                  title,
                   // style: AppTextStyle.mediumSemiBold.copyWith(
                   //   color: Color(0xFF1F2937),
                   //   fontSize: 17,
@@ -58,9 +58,7 @@ class InfoCardWidget extends StatelessWidget {
                 const SizedBox(height: 8),
 
                 Text(
-                  'These values are used as the default configuration whenever a new cut optimization '
-                  'is created. Existing projects will not be affected by future changes. '
-                  'You can update these settings at any time.',
+                  subtitle,
                   // style: AppTextStyle.mediumBlackRegular.copyWith(
                   //   color: Colors.grey.shade700,
                   //   fontSize: 14,

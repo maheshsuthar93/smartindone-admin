@@ -1,6 +1,8 @@
 import 'package:board_cut/core/core.dart';
 import 'package:board_cut/features/order_detail/data/model/order_item_model.dart';
 
+import 'dart:typed_data';
+
 import '../../model/order_detail_model.dart';
 
 abstract class OrderDetailRemoteDataSource {
@@ -13,6 +15,8 @@ abstract class OrderDetailRemoteDataSource {
   });
 
   Future<ApiResponse> generatePiecesForOrder(String orderId);
+
+  Future<Uint8List> downloadItemsTemplate();
 
   Future<ApiResponse> uploadItemsByOrderId({required dynamic data});
 }

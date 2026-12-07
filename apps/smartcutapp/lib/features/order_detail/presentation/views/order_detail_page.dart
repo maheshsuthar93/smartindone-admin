@@ -69,8 +69,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
               children: [
                 SubHeader(
                   title: vm.order?.orderCode ?? '',
-                  subtitle: vm.order?.project.name ?? '',
-                  desc: vm.order?.description ?? '',
+                  subtitle: vm.order?.customer.name ?? '',
                 ),
                 OrderProgressTracker(
                   currentStatus: vm.order?.status ?? OrderStatus.cancelled,
@@ -82,6 +81,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
                 // } else
                 IntrinsicHeight(
                   child: Row(
+                    spacing: 12,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Expanded(flex: 1, child: _customerCard()),
@@ -102,10 +102,11 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
   }
 
   Widget _orderCard() {
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -139,10 +140,11 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
   }
 
   Widget _noteCard() {
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -169,10 +171,11 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
   }
 
   Widget _customerCard() {
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -242,6 +245,12 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
           },
           label: "Upload Items",
           icon: Icons.upload,
+          iconPosition: IconPosition.left,
+        ),
+        ButtonWidget.secondary(
+          onPressed: _downloadItemsTemplate,
+          label: 'Items Template',
+          icon: Icons.download_outlined,
           iconPosition: IconPosition.left,
         ),
       ],
@@ -329,6 +338,27 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
     });
 
     _vm.uploadItems(data: formData);
+  }
+
+  Future<void> _downloadItemsTemplate() async {
+    try {
+      final bytes = await _vm.downloadItemsTemplate();
+      if (!mounted) return;
+      if (bytes == null) return;
+      final file = await FilePicker.saveFile(
+        fileName: 'order-items-template.xlsx',
+        bytes: bytes,
+        mimeType:
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        type: FileType.custom,
+        allowedExtensions: ['xlsx'],
+      );
+      if (file != null && mounted) {
+        showApiSuccessFeedback('Items template downloaded.');
+      }
+    } catch (error) {
+      if (mounted) showApiErrorFeedback(error.toString());
+    }
   }
 
   Widget _header(String label) {

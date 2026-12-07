@@ -1,4 +1,5 @@
 import 'package:board_cut/core/core.dart';
+import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
 
 class OrderProgressTracker extends StatelessWidget {
@@ -19,7 +20,7 @@ class OrderProgressTracker extends StatelessWidget {
 
     final currentIndex = steps.indexWhere((e) => e.status == currentStatus);
 
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),

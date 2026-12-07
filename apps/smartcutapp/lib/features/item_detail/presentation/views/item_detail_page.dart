@@ -80,12 +80,12 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
           const SizedBox(height: 5),
           SubHeader(
             title: _vm.item?.name ?? '',
-            subtitle:
-                '${widget.clientName} — ${widget.projectName} — ${widget.orderCode}',
-            desc: '',
+            subtitle: 'Order ${widget.orderCode} · ${widget.projectName}',
+            desc: 'Customer: ${widget.clientName}',
           ),
           IntrinsicHeight(
             child: Row(
+              spacing: 12,
               children: [
                 Expanded(flex: 1, child: _itemDetailCard()),
                 Expanded(flex: 1, child: _cutDetailCard()),
@@ -120,10 +120,11 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
     final itemProgress =
         (double.tryParse(progress?.progressPercent.toString() ?? '0') ?? 0.0)
             .clamp(0.0, 100.0);
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -167,10 +168,11 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
   Widget _itemDetailCard() {
     final progress = _vm.item?.progress;
 
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -214,10 +216,11 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
   }
 
   Widget _noteCard() {
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -245,10 +248,11 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
 
   Widget partsInfo() {
     final progress = _vm.item?.progress;
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
@@ -290,10 +294,39 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
     await _vm.uploadParts(data: formData);
   }
 
+  Future<void> _downloadPartsTemplate() async {
+    try {
+      final bytes = await _vm.downloadPartsTemplate();
+      if (!mounted) return;
+      if (bytes == null) return;
+      final file = await FilePicker.saveFile(
+        fileName: 'order-item-parts-template.xlsx',
+        bytes: bytes,
+        mimeType:
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+        type: FileType.custom,
+        allowedExtensions: ['xlsx'],
+      );
+      if (file != null && mounted) {
+        showApiSuccessFeedback('Parts template downloaded.');
+      }
+    } catch (error) {
+      if (mounted) showApiErrorFeedback(error.toString());
+    }
+  }
+
   Widget _buildActions() {
-    return Row(
+    return Wrap(
+      alignment: WrapAlignment.end,
       spacing: 10,
+      runSpacing: 8,
       children: [
+        ButtonWidget.secondary(
+          onPressed: _downloadPartsTemplate,
+          label: 'Parts Template',
+          icon: Icons.download_outlined,
+          iconPosition: IconPosition.left,
+        ),
         ButtonWidget.primary(
           onPressed: () {
             uploadExcel();

@@ -1,4 +1,5 @@
 import 'package:board_cut/core/core.dart';
+import 'package:board_cut/shared/presentation/widgets/bordered_panel/bordered_panel.dart';
 import 'package:flutter/material.dart';
 
 class EmptyStateWidget extends StatelessWidget {
@@ -17,9 +18,8 @@ class EmptyStateWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
-      elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
         side: const BorderSide(color: AppColors.borderColor),

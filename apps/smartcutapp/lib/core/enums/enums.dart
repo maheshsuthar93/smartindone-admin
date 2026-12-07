@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+part 'enums.g.dart';
+
 @JsonEnum(alwaysCreate: true)
 enum UserRole {
   @JsonValue('SUPER_ADMIN')
@@ -22,6 +24,168 @@ enum UserStatus {
   inActive,
   @JsonValue('SUSPENDED')
   suspended,
+}
+
+@JsonEnum(alwaysCreate: true)
+enum SubscriptionStatus {
+  @JsonValue('PENDING')
+  pending,
+  @JsonValue('TRIAL')
+  trial,
+  @JsonValue('ACTIVE')
+  active,
+  @JsonValue('PAST_DUE')
+  pastDue,
+  @JsonValue('SUSPENDED')
+  suspended,
+  @JsonValue('CANCELLED')
+  cancelled,
+  @JsonValue('EXPIRED')
+  expired,
+}
+
+extension SubscriptionStatusLabel on SubscriptionStatus {
+  String get label => switch (this) {
+    SubscriptionStatus.pending => 'PENDING',
+    SubscriptionStatus.trial => 'TRIAL',
+    SubscriptionStatus.active => 'ACTIVE',
+    SubscriptionStatus.pastDue => 'PAST DUE',
+    SubscriptionStatus.suspended => 'SUSPENDED',
+    SubscriptionStatus.cancelled => 'CANCELLED',
+    SubscriptionStatus.expired => 'EXPIRED',
+  };
+}
+
+@JsonEnum(alwaysCreate: true)
+enum BillingCycle {
+  @JsonValue('MONTHLY')
+  monthly,
+  @JsonValue('YEARLY')
+  yearly,
+}
+
+extension BillingCycleOption on BillingCycle {
+  String get apiValue => switch (this) {
+    BillingCycle.monthly => 'MONTHLY',
+    BillingCycle.yearly => 'YEARLY',
+  };
+
+  String get label => switch (this) {
+    BillingCycle.monthly => 'Monthly',
+    BillingCycle.yearly => 'Yearly',
+  };
+}
+
+@JsonEnum(alwaysCreate: true)
+enum SubscriptionPricingType {
+  @JsonValue('STANDARD')
+  standard,
+  @JsonValue('CUSTOM')
+  custom,
+}
+
+extension SubscriptionPricingTypeOption on SubscriptionPricingType {
+  String get apiValue => switch (this) {
+    SubscriptionPricingType.standard => 'STANDARD',
+    SubscriptionPricingType.custom => 'CUSTOM',
+  };
+
+  String get label => switch (this) {
+    SubscriptionPricingType.standard => 'Standard',
+    SubscriptionPricingType.custom => 'Custom',
+  };
+}
+
+@JsonEnum(alwaysCreate: true)
+enum SubscriptionSupplyType {
+  @JsonValue('INTRA_STATE')
+  intraState,
+  @JsonValue('INTER_STATE')
+  interState,
+  @JsonValue('ZERO_RATED')
+  zeroRated,
+}
+
+extension SubscriptionSupplyTypeOption on SubscriptionSupplyType {
+  String get apiValue => switch (this) {
+    SubscriptionSupplyType.intraState => 'INTRA_STATE',
+    SubscriptionSupplyType.interState => 'INTER_STATE',
+    SubscriptionSupplyType.zeroRated => 'ZERO_RATED',
+  };
+
+  String get label => switch (this) {
+    SubscriptionSupplyType.intraState => 'Intra state',
+    SubscriptionSupplyType.interState => 'Inter state',
+    SubscriptionSupplyType.zeroRated => 'Zero rated',
+  };
+}
+
+@JsonEnum(alwaysCreate: true)
+enum TaxRegistrationStatus {
+  @JsonValue('REGISTERED')
+  registered,
+  @JsonValue('UNREGISTERED')
+  unregistered,
+}
+
+extension TaxRegistrationStatusOption on TaxRegistrationStatus {
+  String get apiValue => switch (this) {
+    TaxRegistrationStatus.registered => 'REGISTERED',
+    TaxRegistrationStatus.unregistered => 'UNREGISTERED',
+  };
+
+  String get label => switch (this) {
+    TaxRegistrationStatus.registered => 'Registered',
+    TaxRegistrationStatus.unregistered => 'Unregistered',
+  };
+}
+
+@JsonEnum(alwaysCreate: true)
+enum SubscriptionPaymentStatus {
+  @JsonValue('PENDING')
+  pending,
+  @JsonValue('VERIFIED')
+  verified,
+  @JsonValue('REJECTED')
+  rejected,
+  @JsonValue('REFUNDED')
+  refunded,
+}
+
+extension SubscriptionPaymentStatusLabel on SubscriptionPaymentStatus {
+  String get label => name.toUpperCase();
+}
+
+@JsonEnum(alwaysCreate: true)
+enum PaymentMethod {
+  @JsonValue('UPI')
+  upi,
+  @JsonValue('BANK_TRANSFER')
+  bankTransfer,
+  @JsonValue('CASH')
+  cash,
+  @JsonValue('CHEQUE')
+  cheque,
+  @JsonValue('OTHER')
+  other,
+}
+
+extension PaymentMethodLabel on PaymentMethod {
+  String get apiValue => switch (this) {
+    PaymentMethod.upi => 'UPI',
+    PaymentMethod.bankTransfer => 'BANK_TRANSFER',
+    PaymentMethod.cash => 'CASH',
+    PaymentMethod.cheque => 'CHEQUE',
+    PaymentMethod.other => 'OTHER',
+  };
+
+  String get label => switch (this) {
+    PaymentMethod.upi => 'UPI',
+    PaymentMethod.bankTransfer => 'BANK TRANSFER',
+    PaymentMethod.cash => 'CASH',
+    PaymentMethod.cheque => 'CHEQUE',
+    PaymentMethod.other => 'OTHER',
+  };
 }
 
 @JsonEnum(alwaysCreate: true)

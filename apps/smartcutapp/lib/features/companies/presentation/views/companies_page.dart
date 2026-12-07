@@ -1,10 +1,12 @@
 import 'package:board_cut/core/core.dart';
 import 'package:board_cut/core/core_injection.dart';
+import 'package:board_cut/core/auth/role_access.dart';
 import 'package:board_cut/core/network/interceptors/auth_interceptor.dart';
 import 'package:board_cut/features/companies/presentation/viewmodels/companies_view_model.dart';
 import 'package:board_cut/shared/data/model/company_model.dart';
 import 'package:board_cut/shared/shared.dart' hide CompanyModel;
 import 'package:flutter/material.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 
 class CompaniesPage extends BaseStatefulScreen {
@@ -20,12 +22,23 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
   String _searchQuery = '';
   String _statusFilter = 'All Status';
   String? _activeCompanyId;
+  UserRole? _role;
 
   @override
   void initState() {
     super.initState();
     _activeCompanyId = sl<AuthInterceptor>().activeCompanyId.value;
-    _viewModel.fetchCompanies();
+    _loadRole();
+  }
+
+  Future<void> _loadRole() async {
+    final storedRole = await sl<FlutterSecureStorage>().read(
+      key: 'auth_user_role',
+    );
+    if (!mounted) return;
+    final role = userRoleFromApi(storedRole);
+    setState(() => _role = role);
+    if (role == UserRole.superAdmin) _viewModel.fetchCompanies();
   }
 
   @override
@@ -35,21 +48,25 @@ class _CompaniesPageState extends BaseState<CompaniesPage> {
   }
 
   @override
-  Widget buildResponsive(BuildContext context, ScreenType _) =>
-      ChangeNotifierProvider.value(
-        value: _viewModel,
-        child: Consumer<CompaniesViewModel>(
-          builder: (context, vm, _) {
-            return Column(
-              children: [
-                Expanded(
-                  child: SingleChildScrollView(child: _buildDesktopLayout(vm)),
-                ),
-              ],
-            );
-          },
-        ),
-      );
+  Widget buildResponsive(BuildContext context, ScreenType _) {
+    if (_role == null) {
+      return const Center(child: CircularProgressIndicator());
+    }
+    return ChangeNotifierProvider.value(
+      value: _viewModel,
+      child: Consumer<CompaniesViewModel>(
+        builder: (context, vm, _) {
+          return Column(
+            children: [
+              Expanded(
+                child: SingleChildScrollView(child: _buildDesktopLayout(vm)),
+              ),
+            ],
+          );
+        },
+      ),
+    );
+  }
 
   Widget _buildDesktopLayout(CompaniesViewModel vm) => Padding(
     padding: const EdgeInsets.all(16),

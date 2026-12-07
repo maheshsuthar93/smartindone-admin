@@ -64,7 +64,7 @@ class _InventoryDetailPageState extends BaseState<InventoryDetailPage> {
                         Row(
                           children: [
                             Expanded(
-                              child: Card(
+                              child: BorderedPanel(
                                 color: AppColors.surfaceColor,
                                 child: Padding(
                                   padding: const EdgeInsets.all(16.0),
@@ -113,7 +113,7 @@ class _InventoryDetailPageState extends BaseState<InventoryDetailPage> {
                               ),
                             ),
                             Expanded(
-                              child: Card(
+                              child: BorderedPanel(
                                 color: AppColors.surfaceColor,
                                 child: Padding(
                                   padding: const EdgeInsets.all(16.0),

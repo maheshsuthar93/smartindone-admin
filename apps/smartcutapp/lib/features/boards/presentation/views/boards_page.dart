@@ -147,7 +147,7 @@ class _BoardsPageState extends BaseState<BoardsPage> {
     );
   }
 
-  Widget get _pieces => Card(
+  Widget get _pieces => BorderedPanel(
     color: AppColors.surfaceColor,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -164,7 +164,7 @@ class _BoardsPageState extends BaseState<BoardsPage> {
     ),
   );
 
-  Widget get _canvas => Card(
+  Widget get _canvas => BorderedPanel(
     color: AppColors.surfaceColor,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -203,7 +203,7 @@ class _BoardsPageState extends BaseState<BoardsPage> {
       itemCount: boards.length,
       scrollDirection: Axis.horizontal,
       itemBuilder: (BuildContext context, int index) {
-        return Card(
+        return BorderedPanel(
           color: AppColors.surfaceColor,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppSize.borderRadius),
@@ -487,7 +487,7 @@ class PieceStatusCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return BorderedPanel(
       color: AppColors.surfaceColor,
       child: Container(
         padding: const EdgeInsets.all(8),

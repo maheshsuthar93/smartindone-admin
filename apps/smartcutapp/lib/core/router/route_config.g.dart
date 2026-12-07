@@ -281,6 +281,31 @@ RouteBase get $basePageRoute => ShellRouteData.$route(
       hasOverriddenOnExit: false,
       factory: $SettingsPageRoute._fromState,
     ),
+    GoRouteData.$route(
+      path: '/subscription-management',
+      hasOverriddenOnExit: false,
+      factory: $SubscriptionManagementPageRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/subscription-plans',
+      hasOverriddenOnExit: false,
+      factory: $SubscriptionPlansPageRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/company-subscriptions',
+      hasOverriddenOnExit: false,
+      factory: $CompanySubscriptionsPageRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/my-subscription',
+      hasOverriddenOnExit: false,
+      factory: $MySubscriptionPageRoute._fromState,
+    ),
+    GoRouteData.$route(
+      path: '/subscription-dialog/:requestId',
+      hasOverriddenOnExit: false,
+      factory: $SubscriptionModalRoute._fromState,
+    ),
   ],
 );
 
@@ -1374,6 +1399,115 @@ mixin $SettingsPageRoute on GoRouteData {
 
   @override
   String get location => GoRouteData.$location('/settings');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $SubscriptionManagementPageRoute on GoRouteData {
+  static SubscriptionManagementPageRoute _fromState(GoRouterState state) =>
+      const SubscriptionManagementPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/subscription-management');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $SubscriptionModalRoute on GoRouteData {
+  static SubscriptionModalRoute _fromState(GoRouterState state) =>
+      SubscriptionModalRoute(requestId: state.pathParameters['requestId']!);
+
+  SubscriptionModalRoute get _self => this as SubscriptionModalRoute;
+
+  @override
+  String get location => GoRouteData.$location(
+    '/subscription-dialog/${Uri.encodeComponent(_self.requestId)}',
+  );
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $SubscriptionPlansPageRoute on GoRouteData {
+  static SubscriptionPlansPageRoute _fromState(GoRouterState state) =>
+      const SubscriptionPlansPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/subscription-plans');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $CompanySubscriptionsPageRoute on GoRouteData {
+  static CompanySubscriptionsPageRoute _fromState(GoRouterState state) =>
+      const CompanySubscriptionsPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/company-subscriptions');
+
+  @override
+  void go(BuildContext context) => context.go(location);
+
+  @override
+  Future<T?> push<T>(BuildContext context) => context.push<T>(location);
+
+  @override
+  void pushReplacement(BuildContext context) =>
+      context.pushReplacement(location);
+
+  @override
+  void replace(BuildContext context) => context.replace(location);
+}
+
+mixin $MySubscriptionPageRoute on GoRouteData {
+  static MySubscriptionPageRoute _fromState(GoRouterState state) =>
+      const MySubscriptionPageRoute();
+
+  @override
+  String get location => GoRouteData.$location('/my-subscription');
 
   @override
   void go(BuildContext context) => context.go(location);

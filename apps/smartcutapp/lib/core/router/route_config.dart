@@ -33,8 +33,15 @@ final router = GoRouter(
     final roleValue = await storage.read(key: 'auth_user_role');
     final role = userRoleFromApi(roleValue);
     if (role == null) return '/login';
+    // Modal routes preserve the subscription page beneath them for either role.
+    if (path.startsWith('/subscription-dialog/')) return null;
+    if (role == UserRole.admin && moduleForPath(path) == 'companies') {
+      return '/my-subscription';
+    }
     if (role == UserRole.superAdmin &&
         !{'companies', 'users'}.contains(moduleForPath(path)) &&
+        moduleForPath(path) != 'subscriptionManagement' &&
+        moduleForPath(path) != 'dashboard' &&
         (await storage.read(key: 'auth_active_company_id')) == null) {
       return '/companies';
     }

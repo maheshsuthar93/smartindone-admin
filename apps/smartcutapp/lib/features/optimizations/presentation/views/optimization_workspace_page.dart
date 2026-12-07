@@ -163,8 +163,12 @@ class _OptimizationWorkspacePageState
     );
   }
 
-  Widget _messageCard(String message, {Widget? action}) => Card(
-    color: AppColors.surfaceColor,
+  Widget _messageCard(String message, {Widget? action}) => Container(
+    decoration: BoxDecoration(
+      color: AppColors.surfaceColor,
+      borderRadius: BorderRadius.circular(AppSize.borderRadius),
+      border: Border.all(color: AppColors.borderColor),
+    ),
     child: Padding(
       padding: const EdgeInsets.all(20),
       child: Column(

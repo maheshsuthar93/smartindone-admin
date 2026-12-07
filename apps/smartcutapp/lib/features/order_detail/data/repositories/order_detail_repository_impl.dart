@@ -2,6 +2,8 @@ import 'package:board_cut/core/core.dart';
 import 'package:board_cut/features/order_detail/data/model/model.dart';
 import 'package:fpdart/fpdart.dart';
 
+import 'dart:typed_data';
+
 import '../../domain/repositories/order_detail_repository.dart';
 import '../data_sources/remote/order_detail_remote_data_source.dart';
 import '../model/order_item_model.dart';
@@ -34,6 +36,11 @@ class OrderDetailRepositoryImpl implements OrderDetailRepository {
   @override
   Future<Either<Failure, ApiResponse>> generatePiecesForOrder(String orderId) {
     return safeCall(() => remoteDataSource.generatePiecesForOrder(orderId));
+  }
+
+  @override
+  Future<Either<Failure, Uint8List>> downloadItemsTemplate() {
+    return safeCall(() => remoteDataSource.downloadItemsTemplate());
   }
 
   @override

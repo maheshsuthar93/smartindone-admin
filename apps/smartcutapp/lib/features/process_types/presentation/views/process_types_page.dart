@@ -137,18 +137,19 @@ class _ProcessTypesPageState extends BaseState<ProcessTypesPage> {
     );
   }
 
-  Widget _errorBanner(String message, {required VoidCallback onRetry}) => Card(
-    color: AppColors.errorColor.withValues(alpha: 0.08),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      child: Row(
-        children: [
-          Expanded(child: Text(message)),
-          TextButton(onPressed: onRetry, child: const Text('Retry')),
-        ],
-      ),
-    ),
-  );
+  Widget _errorBanner(String message, {required VoidCallback onRetry}) =>
+      BorderedPanel(
+        color: AppColors.errorColor.withValues(alpha: 0.08),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          child: Row(
+            children: [
+              Expanded(child: Text(message)),
+              TextButton(onPressed: onRetry, child: const Text('Retry')),
+            ],
+          ),
+        ),
+      );
 
   Future<void> _edit(
     ProcessTypesViewModel vm, [

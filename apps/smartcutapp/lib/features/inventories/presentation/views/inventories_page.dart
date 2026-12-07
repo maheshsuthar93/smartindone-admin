@@ -137,6 +137,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
             label: "Total Sheets",
             value: "${vm.totalSheets}".toString(),
             label2: '05 New, this month',
+            borderColor: AppColors.primaryColor,
           ),
         ),
         Expanded(
@@ -144,6 +145,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
             label: "Hardware Items",
             value: "${vm.totalHardwares}".toString(),
             label2: '2 shipped, this month',
+            borderColor: AppColors.infoColor,
           ),
         ),
         Expanded(
@@ -151,6 +153,7 @@ class _InventoriesPageState extends BaseState<InventoriesPage> {
             label: "Consumables",
             value: "0",
             label2: '10 order, this month',
+            borderColor: AppColors.warningColor,
           ),
         ),
       ],

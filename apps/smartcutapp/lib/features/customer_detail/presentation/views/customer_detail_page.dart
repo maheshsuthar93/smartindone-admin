@@ -149,7 +149,12 @@ class _CustomerDetailPageState extends BaseState<CustomerDetailPage> {
                   ],
                 )
               else if (_projects.isEmpty)
-                const EmptyWidget(text: 'No projects found for this customer')
+                const EmptyStateWidget(
+                  title: 'No projects found for this customer',
+                  description:
+                      'Projects linked to this customer will appear here.',
+                  icon: Icons.folder_open_outlined,
+                )
               else
                 SizedBox(
                   width: double.infinity,
@@ -176,9 +181,9 @@ class _CustomerDetailPageState extends BaseState<CustomerDetailPage> {
                     dataSource: CustomerProjectsDataSource(
                       projects: _projects,
                       isSmallScreen: isSmallScreen,
-                      onView: (project) => ProjectDetailPageRoute(
-                        projectId: project.id,
-                      ).push(context),
+                      onView: (project) =>
+                          ProjectDetailPageRoute(projectId: project.id)
+                              .push(context),
                       onEdit: _editProject,
                     ),
                   ),
@@ -196,8 +201,12 @@ class _CustomerDetailPageState extends BaseState<CustomerDetailPage> {
     required List<Widget> details,
   }) => SizedBox(
     width: width,
-    child: Card(
-      color: AppColors.surfaceColor,
+    child: Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
+        border: Border.all(color: AppColors.borderColor),
+        borderRadius: BorderRadius.circular(AppSize.borderRadius),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(

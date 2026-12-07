@@ -17,7 +17,12 @@ bool canAccessModule(UserRole role, String module) {
 
 bool canPerformModule(UserRole role, String module, String action) {
   if (role == UserRole.superAdmin) return true;
-  if (role == UserRole.admin) return module != 'companies';
+  if (role == UserRole.admin) {
+    if (module == 'companies') return false;
+    if (module == 'mySubscription') return action == 'read';
+    if (module == 'subscriptionManagement') return false;
+    return true;
+  }
 
   final allowedActions = switch (role) {
     UserRole.manager
@@ -86,6 +91,10 @@ String moduleForPath(String path) {
     'optimization-workspace' ||
     'shop-floor' => 'production',
     'settings' => 'settings',
+    'subscription-management' ||
+    'subscription-plans' ||
+    'company-subscriptions' => 'subscriptionManagement',
+    'my-subscription' => 'mySubscription',
     _ => 'dashboard',
   };
 }

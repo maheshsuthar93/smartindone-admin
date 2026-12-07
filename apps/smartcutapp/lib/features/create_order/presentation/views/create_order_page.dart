@@ -13,8 +13,6 @@ import 'package:board_cut/shared/shared.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/network/api_error_feedback.dart';
-
 class CreateOrderPage extends BaseStatefulScreen {
   const CreateOrderPage({super.key, this.order});
 
@@ -192,57 +190,55 @@ class _CreateOrderPageState extends BaseState<CreateOrderPage> {
     );
   }
 
-  Widget _buildForm({required bool isSaving}) => Scrollbar(
-    child: SingleChildScrollView(
-      child: Form(
-        key: _formKey,
-        autovalidateMode: AutovalidateMode.disabled,
-        child: Column(
-          children: [
-            Row(
-              spacing: 10,
-              children: [
-                Expanded(child: _customerField),
-                Expanded(child: _projectField),
-              ],
-            ),
-            const SizedBox(height: 20),
-            Row(
-              spacing: 10,
-              children: [
-                Expanded(child: _factoryField),
-                Expanded(child: _statusField),
-              ],
-            ),
-            const SizedBox(height: 20),
-            _deliveryDateField,
-            const SizedBox(height: 20),
-            _descriptionField,
-            const SizedBox(height: 30),
-            Align(
-              alignment: Alignment.centerRight,
-              child: Row(
-                spacing: 10,
-                mainAxisSize: MainAxisSize.min,
+  Widget _buildForm({required bool isSaving}) => Column(
+    children: [
+      Expanded(
+        child: Scrollbar(
+          child: SingleChildScrollView(
+            child: Form(
+              key: _formKey,
+              autovalidateMode: AutovalidateMode.disabled,
+              child: Column(
                 children: [
-                  SizedBox(
-                    width: 160,
-                    child: ButtonWidget.secondary(
-                      label: 'Cancel',
-                      onPressed: router.pop,
-                    ),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(child: _customerField),
+                      Expanded(child: _projectField),
+                    ],
                   ),
-                  SizedBox(
-                    width: 200,
-                    child: _buildSaveButton(isSaving: isSaving),
+                  const SizedBox(height: 20),
+                  Row(
+                    spacing: 10,
+                    children: [
+                      Expanded(child: _factoryField),
+                      Expanded(child: _statusField),
+                    ],
                   ),
+                  const SizedBox(height: 20),
+                  _deliveryDateField,
+                  const SizedBox(height: 20),
+                  _descriptionField,
+                  const SizedBox(height: 12),
                 ],
               ),
             ),
-          ],
+          ),
         ),
       ),
-    ),
+      const SizedBox(height: 12),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        children: [
+          ButtonWidget.secondary(
+            label: 'Cancel',
+            onPressed: isSaving ? null : router.pop,
+          ),
+          const SizedBox(width: 12),
+          _buildSaveButton(isSaving: isSaving),
+        ],
+      ),
+    ],
   );
 
   Widget get _customerField => _choiceField<CustomerModel>(
@@ -403,7 +399,7 @@ class _CreateOrderPageState extends BaseState<CreateOrderPage> {
     ),
   );
 
-  Widget _buildSaveButton({required bool isSaving}) => ButtonWidget(
+  Widget _buildSaveButton({required bool isSaving}) => ButtonWidget.primary(
     label: isSaving
         ? 'Saving…'
         : widget.isEditing

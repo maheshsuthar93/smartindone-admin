@@ -23,10 +23,11 @@ class OrderProgressTracker extends StatelessWidget {
         context.screnType == ScreenType.mobile ||
         context.screnType == ScreenType.tablet;
 
-    return Card(
-      color: AppColors.surfaceColor,
-      shape: RoundedRectangleBorder(
+    return Container(
+      decoration: BoxDecoration(
+        color: AppColors.surfaceColor,
         borderRadius: BorderRadius.circular(AppSize.borderRadius),
+        border: Border.all(color: AppColors.borderColor),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
