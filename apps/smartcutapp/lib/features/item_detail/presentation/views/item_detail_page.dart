@@ -326,6 +326,7 @@ class _OrderDetailPageState extends BaseState<ItemDetailPage> {
           label: 'Parts Template',
           icon: Icons.download_outlined,
           iconPosition: IconPosition.left,
+          iconColor: AppColors.primaryColor,
         ),
         ButtonWidget.primary(
           onPressed: () {

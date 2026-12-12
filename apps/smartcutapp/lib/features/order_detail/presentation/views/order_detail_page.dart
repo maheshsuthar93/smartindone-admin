@@ -252,6 +252,7 @@ class _OrderDetailPageState extends BaseState<OrderDetailPage> {
           label: 'Items Template',
           icon: Icons.download_outlined,
           iconPosition: IconPosition.left,
+          iconColor: AppColors.primaryColor,
         ),
       ],
     );
